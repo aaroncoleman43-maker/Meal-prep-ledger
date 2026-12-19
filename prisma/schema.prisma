@@ -1,0 +1,284 @@
+// Prep Ledger data model. Every user-owned row carries userId; server/db.ts scopes every query to it.
+// Dates that mean "a day in the user's life" are stored as DATE in the user's local calendar.
+
+generator client {
+  provider = "prisma-client"
+  output   = "../lib/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum WeightUnit {
+  lb
+  kg
+}
+
+enum DayType {
+  training
+  rest
+}
+
+enum Sex {
+  male
+  female
+}
+
+enum Activity {
+  sed
+  light
+  mod
+  high
+  athlete
+}
+
+enum Goal {
+  cut
+  maint
+  gain
+}
+
+enum RecipeSource {
+  example
+  ai
+  import
+  copy
+  manual
+}
+
+enum SourceType {
+  estimate
+  usda
+  label
+}
+
+enum Weekday {
+  Mon
+  Tue
+  Wed
+  Thu
+  Fri
+  Sat
+  Sun
+}
+
+enum MealSlot {
+  Breakfast
+  Lunch
+  Dinner
+  Snack
+}
+
+enum Theme {
+  system
+  light
+  dark
+}
+
+model User {
+  /// Supabase auth user id (or a generated id in dev sign-in).
+  id               String     @id
+  email            String     @unique
+  timezone         String     @default("America/New_York")
+  weightUnit       WeightUnit @default(lb)
+  restDaysOn       Boolean    @default(false)
+  adaptSnoozeUntil DateTime?  @db.Date
+  theme            Theme      @default(system)
+  createdAt        DateTime   @default(now())
+
+  targets      Targets[]
+  body         BodyProfile?
+  weighIns     WeighIn[]
+  kitchen      KitchenProfile?
+  recipes      Recipe[]
+  recipeMeta   RecipeUserMeta[]
+  planSlots    PlanSlot[]
+  weekdayTypes WeekdayType[]
+  pantry       PantryItem[]
+  logEntries   LogEntry[]
+  dayOverrides DayTypeOverride[]
+  aiCalls      AiCall[]
+}
+
+model Targets {
+  userId  String
+  kind    DayType
+  kcal    Int
+  protein Int
+  carbs   Int
+  fat     Int
+  user    User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([userId, kind])
+}
+
+model BodyProfile {
+  userId   String   @id
+  heightCm Float
+  age      Int
+  sex      Sex
+  activity Activity
+  goal     Goal
+  user     User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model WeighIn {
+  userId   String
+  date     DateTime @db.Date
+  weightLb Float
+  user     User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([userId, date])
+}
+
+model KitchenProfile {
+  userId    String   @id
+  style     String   @default("")
+  allergies String   @default("")
+  dislikes  String   @default("")
+  equipment String[] @default([])
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model Recipe {
+  id                String       @id @default(cuid())
+  /// null for the built-in examples.
+  userId            String?
+  source            RecipeSource
+  name              String
+  servings          Int
+  prepMinutes       Int          @default(0)
+  cookMinutes       Int          @default(0)
+  equipment         String[]     @default([])
+  storageFridgeDays Int?
+  storageFreezer    String?
+  storageReheat     String?
+  tips              String[]     @default([])
+  createdAt         DateTime     @default(now())
+
+  user        User?            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  ingredients Ingredient[]
+  steps       Step[]
+  meta        RecipeUserMeta[]
+  planSlots   PlanSlot[]
+  logEntries  LogEntry[]
+
+  @@index([userId])
+}
+
+model Ingredient {
+  id         String     @id @default(cuid())
+  recipeId   String
+  position   Int
+  item       String
+  amount     String     @default("")
+  grams      Float
+  kcal       Float
+  protein    Float
+  carbs      Float
+  fat        Float
+  edited     Boolean    @default(false)
+  sourceType SourceType @default(estimate)
+  fdcId      String?
+  recipe     Recipe     @relation(fields: [recipeId], references: [id], onDelete: Cascade)
+
+  @@index([recipeId, position])
+}
+
+model Step {
+  id       String @id @default(cuid())
+  recipeId String
+  position Int
+  title    String @default("")
+  text     String
+  minutes  Int    @default(0)
+  recipe   Recipe @relation(fields: [recipeId], references: [id], onDelete: Cascade)
+
+  @@index([recipeId, position])
+}
+
+model RecipeUserMeta {
+  userId         String
+  recipeId       String
+  favorite       Boolean   @default(false)
+  cookedWeightG  Float?
+  batchRemaining Float?
+  batchMade      Float?
+  batchCookedOn  DateTime? @db.Date
+  user           User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  recipe         Recipe    @relation(fields: [recipeId], references: [id], onDelete: Cascade)
+
+  @@id([userId, recipeId])
+}
+
+model PlanSlot {
+  userId   String
+  weekday  Weekday
+  slot     MealSlot
+  recipeId String
+  servings Float
+  user     User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  recipe   Recipe   @relation(fields: [recipeId], references: [id], onDelete: Cascade)
+
+  @@id([userId, weekday, slot])
+}
+
+model WeekdayType {
+  userId  String
+  weekday Weekday
+  type    DayType
+  user    User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([userId, weekday])
+}
+
+model PantryItem {
+  userId String
+  key    String
+  have   Boolean @default(true)
+  user   User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([userId, key])
+}
+
+model LogEntry {
+  id        String    @id @default(cuid())
+  userId    String
+  date      DateTime  @db.Date
+  name      String
+  recipeId  String?
+  servings  Float?
+  grams     Float?
+  slot      MealSlot?
+  kcal      Float
+  protein   Float
+  carbs     Float
+  fat       Float
+  fromBatch Float?
+  createdAt DateTime  @default(now())
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  recipe    Recipe?   @relation(fields: [recipeId], references: [id], onDelete: SetNull)
+
+  @@index([userId, date])
+}
+
+model DayTypeOverride {
+  userId String
+  date   DateTime @db.Date
+  type   DayType
+  user   User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([userId, date])
+}
+
+/// One row per AI call, for the per-user hourly limit.
+model AiCall {
+  id        String   @id @default(cuid())
+  userId    String
+  route     String
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt])
+}
