@@ -12,6 +12,7 @@ import "@fontsource/ibm-plex-mono/latin-600.css";
 import "./globals.css";
 import { getSessionUser } from "@/server/auth";
 import { prisma } from "@/server/db";
+import { RegisterSW } from "@/components/RegisterSW";
 
 export const metadata: Metadata = {
   title: "Prep Ledger",
@@ -36,7 +37,10 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   const theme = s ? (await prisma.user.findUnique({ where: { id: s.id }, select: { theme: true } }))?.theme : undefined;
   return (
     <html lang="en" data-theme={theme && theme !== "system" ? theme : undefined}>
-      <body>{children}</body>
+      <body>
+        {children}
+        <RegisterSW />
+      </body>
     </html>
   );
 }

@@ -11,3 +11,7 @@ playwright-report/
 test-results/
 .vercel
 .scratch/
+.next-e2e/
+/test-results/
+/playwright-report/
+tsconfig.tsbuildinfo

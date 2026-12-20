@@ -12,7 +12,7 @@ export default async function LoginPage() {
         <div>
           <div className="eyebrow">Prep Ledger</div>
           <h2>Sign in</h2>
-          <p className="muted" style={{ margin: "4px 0 0" }}>Plan meal prep, count macros, and track your daily targets. We'll email you a link, no password needed.</p>
+          <p className="muted" style={{ margin: "4px 0 0" }}>Plan meal prep, count macros, and track your daily targets. We&apos;ll email you a link, no password needed.</p>
         </div>
         <LoginForm dev={devAuthEnabled()} />
       </div>

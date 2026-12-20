@@ -30,24 +30,29 @@ export function TimerProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   const running = timers.some((t) => !t.done);
+  const timersRef = useRef(timers);
+  useEffect(() => { timersRef.current = timers; }, [timers]);
+
+  // Each second: update the clock, and finish any timer that reached zero (beep, toast, notification).
   useEffect(() => {
     if (!running) return;
-    const iv = setInterval(() => setNow(Date.now()), 1000);
+    const iv = setInterval(() => {
+      const t0 = Date.now();
+      setNow(t0);
+      const due = timersRef.current.filter((t) => !t.done && t0 >= t.end);
+      if (!due.length) return;
+      const ids = new Set(due.map((d) => d.id));
+      setTimers((list) => list.map((t) => (ids.has(t.id) ? { ...t, done: true } : t)));
+      for (const t of due) {
+        beep(audio.current);
+        toast(`Timer done: ${t.label}`);
+        try {
+          if ("Notification" in window && Notification.permission === "granted") new Notification("Timer done", { body: t.label, tag: `timer-${t.id}` });
+        } catch { /* some browsers only allow notifications from a service worker */ }
+      }
+    }, 1000);
     return () => clearInterval(iv);
-  }, [running]);
-
-  useEffect(() => {
-    const due = timers.filter((t) => !t.done && now >= t.end);
-    if (!due.length) return;
-    setTimers((list) => list.map((t) => (due.some((d) => d.id === t.id) ? { ...t, done: true } : t)));
-    for (const t of due) {
-      beep(audio.current);
-      toast(`Timer done: ${t.label}`);
-      try {
-        if ("Notification" in window && Notification.permission === "granted") new Notification("Timer done", { body: t.label, tag: `timer-${t.id}` });
-      } catch { /* some browsers only allow notifications from a service worker */ }
-    }
-  }, [now, timers, toast]);
+  }, [running, toast]);
 
   return (
     <Ctx.Provider value={start}>

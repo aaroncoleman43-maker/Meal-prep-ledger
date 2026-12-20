@@ -1,5 +1,6 @@
 "use client";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { AUTOFILL_DEFAULTS } from "@/lib/examples";
 import { metaOf, orderedRecipes, planDayTotals, recipeById, targetsOnWeekday, todayWeekday } from "@/lib/derive";
@@ -165,6 +166,7 @@ function ImportPlan() {
   const [text, setText] = useState("");
   const [status, setStatus] = useState<{ text: string; err?: boolean } | null>(null);
   const { call, stop, loading } = useAi<{ recipes: number; placed: number }>("/api/ai/import");
+  const router = useRouter();
   const go = async () => {
     if (!text.trim()) return setStatus({ text: "Paste your plan into the box first.", err: true });
     setStatus(null);
@@ -173,6 +175,7 @@ function ImportPlan() {
       const { recipes: n, placed } = r.data;
       setStatus({ text: `Imported ${n} recipe${n > 1 ? "s" : ""} and filled ${placed} meal slot${placed === 1 ? "" : "s"}. Open any recipe to have Claude write its cooking steps.` });
       setText("");
+      router.refresh();
     } else setStatus({ text: r.error ?? "", err: !r.cancelled });
   };
   return (
