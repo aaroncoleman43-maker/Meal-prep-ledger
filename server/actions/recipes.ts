@@ -42,8 +42,8 @@ export const copyRecipeAction = action(z.object({ recipeId: id }), async ({ reci
 });
 
 export const updateIngredientsAction = action(
-  z.object({ recipeId: id, servings: z.coerce.number().int().min(1).max(48), ingredients: z.array(ingredientInput).max(60), note: z.string().max(300).optional() }),
-  async ({ recipeId, servings, ingredients, note }, user) => {
+  z.object({ recipeId: id, servings: z.coerce.number().int().min(1).max(48), ingredients: z.array(ingredientInput).max(60), note: z.string().max(300).optional(), tips: z.array(z.string().max(300)).max(10).optional() }),
+  async ({ recipeId, servings, ingredients, note, tips }, user) => {
     await ownRecipe(user.id, recipeId);
     const rows = ingredients.filter((i) => i.item.trim());
     if (!rows.length) return { ok: false, error: "Add at least one ingredient." };
@@ -56,7 +56,7 @@ export const updateIngredientsAction = action(
         }),
       });
       const cur = await tx.recipe.findUniqueOrThrow({ where: { id: recipeId }, select: { tips: true } });
-      await tx.recipe.update({ where: { id: recipeId }, data: { servings, ...(note ? { tips: [note, ...cur.tips].slice(0, 6) } : {}) } });
+      await tx.recipe.update({ where: { id: recipeId }, data: { servings, ...(tips ? { tips } : note ? { tips: [note, ...cur.tips].slice(0, 6) } : {}) } });
     });
     return { ok: true, message: "Ingredients updated" };
   },
