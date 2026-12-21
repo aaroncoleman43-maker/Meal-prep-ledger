@@ -1,5 +1,5 @@
 "use server";
-import { cookies } from "next/headers";
+import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { DEV_COOKIE, devAuthEnabled, devCookieValue } from "../auth";
@@ -16,7 +16,7 @@ export async function sendMagicLink(_prev: { sent?: boolean; error?: string } | 
   }
   if (!supabaseConfigured()) return { error: "Sign-in isn't set up on this server yet. Add the Supabase keys to the environment." };
   const sb = await supabaseServer();
-  const site = process.env.NEXT_PUBLIC_SITE_URL ?? "";
+  const site = await siteUrl();
   const { error } = await sb.auth.signInWithOtp({ email: parsed.data, options: { emailRedirectTo: `${site}/auth/callback`, shouldCreateUser: true } });
   if (error) return { error: error.status === 429 ? "Too many sign-in emails. Wait a minute, then try again." : "We couldn't send the email. Check the address and try again." };
   return { sent: true };
@@ -26,4 +26,16 @@ export async function signOut() {
   (await cookies()).delete(DEV_COOKIE);
   if (supabaseConfigured()) await (await supabaseServer()).auth.signOut();
   redirect("/login");
+}
+
+/** Where sign-in links point: NEXT_PUBLIC_SITE_URL, else Vercel's production address, else this request's own address. */
+async function siteUrl(): Promise<string> {
+  const set = process.env.NEXT_PUBLIC_SITE_URL?.trim();
+  if (set) return set.replace(/\/+$/, "");
+  const prod = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+  if (prod) return `https://${prod}`;
+  const h = await headers();
+  const host = h.get("x-forwarded-host") ?? h.get("host") ?? "localhost:3000";
+  const proto = h.get("x-forwarded-proto") ?? (host.startsWith("localhost") ? "http" : "https");
+  return `${proto}://${host}`;
 }
