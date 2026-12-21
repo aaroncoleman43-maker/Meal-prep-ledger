@@ -1,0 +1,29 @@
+1:"$Sreact.fragment"
+2:"/_next/static/chunks/0-fqri3007l29.js"
+3:I[39756,["$2"],"default"]
+4:I[37457,["$2"],"default"]
+5:"/_next/static/chunks/2-ue40fbvxqhl.js"
+6:I[22016,["$2","$5"],""]
+7:I[60618,["$2"],"RegisterSW"]
+e:I[97367,["$2"],"OutletBoundary"]
+f:"$Sreact.suspense"
+12:"ViewportBoundary"
+13:I[97367,["$2"],"$12"]
+14:"MetadataBoundary"
+15:I[97367,["$2"],"$14"]
+16:I[27201,["$2"],"IconMark"]
+:HL["/_next/static/chunks/2gmo-dizpi0jb.css","style"]
+9:X
+c:X
+c:C
+d:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[["$","main",null,{"className":"auth","children":["$","div",null,{"className":"panel","children":[["$","h1",null,{"children":"You're offline"}],["$","p",null,{"className":"muted","children":"Prep Ledger needs a connection to load and save your data. Check your Wi-Fi or signal, then try again."}],["$","a",null,{"className":"btn primary","href":"/today","children":"Try again"}]]}]}],null,["$","$Le",null,{"children":["$","$f",null,{"name":"Next.MetadataOutlet","children":"$@10"}]}]]}],"p":"$@11","v":null,"s":"$9"}}]]
+a:[["children",{"s":"offline","h":96,"d":{"r":["$","$1","c",{"children":[null,["$","$L3",null,{"parallelRouterKey":"children","template":["$","$L4",null,{}]}]]}],"p":"$@b","v":"$c","s":"$9"},"c":"$Qd"}]]
+0:{"t":{"t":{"s":"","h":80,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/2gmo-dizpi0jb.css","precedence":"next"}],["$","script","script-0",{"src":"/_next/static/chunks/0-fqri3007l29.js","async":true}]],["$","html",null,{"lang":"en","children":["$","body",null,{"children":[["$","$L3",null,{"parallelRouterKey":"children","template":["$","$L4",null,{}],"notFound":[["$","main",null,{"className":"auth","children":["$","div",null,{"className":"panel","children":[["$","h1",null,{"children":"That page isn't here"}],["$","p",null,{"className":"muted","children":"The link may be old, or the recipe was deleted."}],["$","$L6",null,{"className":"btn primary","href":"/today","children":"Go to Today"}]]}]}],[]]}],["$","$L7",null,{}]]}]}]]}],"p":"$@8","v":null,"s":"$9"},"c":"$Qa"},"h":{"r":["$","$1","h",{"children":[null,["$","$L13",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1, viewport-fit=cover"}],["$","meta","2",{"name":"theme-color","content":"#2C6A4D","media":"(prefers-color-scheme: light)"}],["$","meta","3",{"name":"theme-color","content":"#111613","media":"(prefers-color-scheme: dark)"}]]}],["$","$L15",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$f",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Prep Ledger"}],["$","meta","1",{"name":"description","content":"Plan meal prep, count macros, and track your daily targets."}],["$","meta","2",{"name":"application-name","content":"Prep Ledger"}],["$","link","3",{"rel":"manifest","href":"/manifest.webmanifest"}],["$","meta","4",{"name":"mobile-web-app-capable","content":"yes"}],["$","meta","5",{"name":"apple-mobile-web-app-title","content":"Prep Ledger"}],["$","meta","6",{"name":"apple-mobile-web-app-status-bar-style","content":"default"}],["$","link","7",{"rel":"icon","href":"/icons/icon.svg"}],["$","link","8",{"rel":"apple-touch-icon","href":"/icons/apple-touch-icon.png"}],["$","$L16","9",{}]]}]}],null]}],null]}],"p":"$@17","v":null,"s":"$9"}},"u":"$@18","b":"rsxo4oDYaeFXS4RYNxfI1"}
+10:null
+9:300
+18:true
+9:C
+b:"$undefined"
+8:"$undefined"
+17:"$undefined"
+11:"$undefined"

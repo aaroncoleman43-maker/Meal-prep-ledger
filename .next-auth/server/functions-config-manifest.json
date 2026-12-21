@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "functions": {
+    "/_middleware": {
+      "runtime": "nodejs",
+      "matchers": [
+        {
+          "regexp": "^(?:\\/(_next\\/data\\/[^/]{1,}))?(?:\\/((?!_next\\/static|_next\\/image|icons|manifest.webmanifest|sw.js|offline|favicon.ico).*))(\\.json|\\.rsc|\\.segments\\/.+\\.segment\\.rsc)?[\\/#\\?]?$",
+          "originalSource": "/((?!_next/static|_next/image|icons|manifest.webmanifest|sw.js|offline|favicon.ico).*)"
+        }
+      ]
+    },
+    "/api/ai/import": {
+      "maxDuration": 180
+    },
+    "/api/ai/rebalance": {
+      "maxDuration": 90
+    },
+    "/api/ai/recipe": {
+      "maxDuration": 120
+    },
+    "/api/ai/snacks": {
+      "maxDuration": 45
+    },
+    "/api/ai/steps": {
+      "maxDuration": 90
+    },
+    "/api/ai/timeline": {
+      "maxDuration": 120
+    }
+  }
+}

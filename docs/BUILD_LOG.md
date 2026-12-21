@@ -48,3 +48,12 @@ Read this at the start of every session. Newest phase at the bottom.
 13. Next 16 renamed middleware to `proxy.ts`, and `next dev` writes `AGENTS.md`. Commit it so the tree stays clean.
 14. React's lint rule forbids `setState` directly inside an effect; do the timer "done" check inside the interval callback instead.
 15. Check what a helper prints before asserting on it: weights show as "185 lb", not "185.0 lb".
+
+## After Phase 1: sign-in loop fix (2026-12-21)
+
+- Ronald's shared users kept landing back on the sign-in page. Reproduced it with a real Supabase Auth server (GoTrue v2.180 in Docker, a local SMTP sink, and a small proxy for `/auth/v1`), testing a brand-new user and a returning user.
+- Causes: (1) Supabase's default link uses PKCE, so it only works in the browser that asked for it; tapping it in a phone's mail app opens another browser and the code can't be exchanged. (2) When the Redirect URL doesn't match the allow list, Supabase sends the code to the Site URL root, which the app ignored. (3) The proxy refreshed session cookies on the response but not the request, so pages in the same request could still see an expired session.
+- Fixes: the proxy forwards `?code`/`?token_hash` from any page to `/auth/callback` and updates request cookies on refresh. The callback accepts `token_hash` links (`verifyOtp`) as well as `code` links, and the login page explains failed links. The setup guide now has Ronald change the **Confirm signup** and **Magic Link** email templates to `{{ .SiteURL }}/auth/callback?token_hash={{ .TokenHash }}&type=email`. Verified: new and returning users sign in from a different browser with that template.
+
+### Lessons learned
+16. Test sign-in against a real auth server, with the email link opened in a second browser, before calling it done. Magic links are often opened on another device.

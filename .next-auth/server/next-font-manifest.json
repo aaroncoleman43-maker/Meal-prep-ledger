@@ -1,0 +1,18 @@
+{
+  "app": {
+    "[project]/app/(app)/build/page": [],
+    "[project]/app/(app)/plan/page": [],
+    "[project]/app/(app)/plan/prep/page": [],
+    "[project]/app/(app)/recipes/[id]/page": [],
+    "[project]/app/(app)/recipes/page": [],
+    "[project]/app/(app)/settings/import/page": [],
+    "[project]/app/(app)/today/page": [],
+    "[project]/app/_not-found/page": [],
+    "[project]/app/login/page": [],
+    "[project]/app/offline/page": [],
+    "[project]/app/page": []
+  },
+  "appUsingSizeAdjust": false,
+  "pages": {},
+  "pagesUsingSizeAdjust": false
+}

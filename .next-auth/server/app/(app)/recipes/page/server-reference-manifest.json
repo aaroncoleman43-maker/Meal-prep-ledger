@@ -1,0 +1,15 @@
+{
+  "node": {
+    "7fc20a13a15deb71ec527a94a6ba0f58e246365d0c": {
+      "workers": {
+        "app/(app)/recipes/page": {
+          "moduleId": 35667,
+          "async": true
+        }
+      },
+      "exportedName": "setThemeAction",
+      "filename": "server/actions/body.ts"
+    }
+  },
+  "edge": {}
+}

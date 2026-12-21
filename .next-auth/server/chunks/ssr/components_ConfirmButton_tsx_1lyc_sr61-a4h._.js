@@ -1,0 +1,3 @@
+module.exports=[46285,a=>{"use strict";var b=a.i(87924),c=a.i(72131);a.s(["f",0,function({label:a,confirmLabel:d,onConfirm:e,className:f="btn danger",style:g}){let[h,i]=(0,c.useState)(!1);return(0,c.useEffect)(()=>{if(!h)return;let a=setTimeout(()=>i(!1),4e3);return()=>clearTimeout(a)},[h]),(0,b.jsx)("button",{type:"button",className:f,style:g,"aria-live":"polite",onClick:()=>h?(i(!1),e()):i(!0),children:h?d:a})}])}];
+
+//# sourceMappingURL=components_ConfirmButton_tsx_1lyc_sr61-a4h._.js.map

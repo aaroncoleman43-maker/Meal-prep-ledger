@@ -58,7 +58,8 @@ The end-to-end tests use a separate database (`E2E_DATABASE_URL`, default `postg
    - Do **not** add `AUTH_MODE`, `DEV_AUTH_SECRET` or `AI_MOCK`.
 4. Click **Deploy** and wait for "Congratulations". Copy your site address (like `https://meal-prep-ledger.vercel.app`).
 5. Back in Supabase: **Authentication** → **URL Configuration**. Set **Site URL** to your site address, and under **Redirect URLs** click **Add URL** and enter `https://YOUR-SITE/auth/callback`. Save.
-6. Open your site, enter your email, and click the link in the email. You're in.
+6. Still in Supabase: **Authentication** → **Emails** → templates. In both **Confirm signup** and **Magic Link**, make the link `{{ .SiteURL }}/auth/callback?token_hash={{ .TokenHash }}&type=email` and save. This lets the link work on any device, not only the browser that asked for it.
+7. Open your site, enter your email, and click the link in the email. You're in.
 
 ### 4. Add it to your phone's home screen
 
