@@ -1,3 +1,0 @@
-module.exports=[66188,a=>{"use strict";var b=a.i(7997),c=a.i(95936);a.s(["default",0,function(){return(0,b.jsx)("main",{className:"auth",children:(0,b.jsxs)("div",{className:"panel",children:[(0,b.jsx)("h1",{children:"That page isn't here"}),(0,b.jsx)("p",{className:"muted",children:"The link may be old, or the recipe was deleted."}),(0,b.jsx)(c.default,{className:"btn primary",href:"/today",children:"Go to Today"})]})})}])},2894,function(a){a.n(a.i(66188))}];
-
-//# sourceMappingURL=app_not-found_tsx_1gi3i27gi6b-4._.js.map

@@ -1,9 +1,0 @@
-{
-  "version": 3,
-  "sources": [],
-  "sections": [
-    {"offset": {"line": 0, "column": 39}, "map": {"version":3,"sources":["../../../../app/not-found.tsx"],"sourcesContent":["import Link from \"next/link\";\n\nexport default function NotFound() {\n  return (\n    <main className=\"auth\">\n      <div className=\"panel\">\n        <h1>That page isn&apos;t here</h1>\n        <p className=\"muted\">The link may be old, or the recipe was deleted.</p>\n        <Link className=\"btn primary\" href=\"/today\">Go to Today</Link>\n      </div>\n    </main>\n  );\n}\n"],"names":["NotFound","className","href"],"mappings":"gBAAA,EAAA,EAAA,CAAA,CAAA,wBAEe,SAASA,EACtB,MACE,CAAA,EAAA,EAAA,GAAA,EAAC,OAAA,CAAKC,UAAU,gBACd,CAAA,EAAA,EAAA,IAAA,EAAC,MAAA,CAAIA,UAAU,kBACb,CAAA,EAAA,EAAA,GAAA,EAAC,KAAA,UAAG,yBACJ,CAAA,EAAA,EAAA,GAAA,EAAC,IAAA,CAAEA,UAAU,iBAAQ,oDACrB,CAAA,EAAA,EAAA,GAAA,EAAC,EAAA,OAAI,CAAA,CAACA,UAAU,cAAcC,KAAK,kBAAS,oBAIpD"}},
-    {"offset": {"line": 0, "column": 428}, "map": {"version":3,"sources":[],"names":[],"mappings":"A"}},
-    {"offset": {"line": 0, "column": 434}, "map": {"version":3,"sources":[],"names":[],"mappings":""}},
-    {"offset": {"line": 0, "column": 462}, "map": {"version":3,"sources":[],"names":[],"mappings":"A"}}]
-}

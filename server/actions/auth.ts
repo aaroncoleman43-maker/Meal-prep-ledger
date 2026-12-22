@@ -1,6 +1,7 @@
 "use server";
 import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
+import { createClient } from "@supabase/supabase-js";
 import { z } from "zod";
 import { DEV_COOKIE, devAuthEnabled, devCookieValue } from "../auth";
 import { supabaseConfigured, supabaseServer } from "../supabase";
@@ -15,9 +16,13 @@ export async function sendMagicLink(_prev: { sent?: boolean; error?: string } | 
     redirect("/today");
   }
   if (!supabaseConfigured()) return { error: "Sign-in isn't set up on this server yet. Add the Supabase keys to the environment." };
-  const sb = await supabaseServer();
+  // Implicit flow (not PKCE): the email link then works in any browser, such as a phone's mail app,
+  // not only the one that asked for it. /auth/confirm picks the session up from the link.
+  const sb = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!, {
+    auth: { flowType: "implicit", persistSession: false, autoRefreshToken: false, detectSessionInUrl: false },
+  });
   const site = await siteUrl();
-  const { error } = await sb.auth.signInWithOtp({ email: parsed.data, options: { emailRedirectTo: `${site}/auth/callback`, shouldCreateUser: true } });
+  const { error } = await sb.auth.signInWithOtp({ email: parsed.data, options: { emailRedirectTo: `${site}/auth/confirm`, shouldCreateUser: true } });
   if (error) return { error: error.status === 429 ? "Too many sign-in emails. Wait a minute, then try again." : "We couldn't send the email. Check the address and try again." };
   return { sent: true };
 }
